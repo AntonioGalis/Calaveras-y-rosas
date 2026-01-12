@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calaveras & Rosas – Camisetas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #050509;
+      color: #f5f5f5;
+    }
+
+    header {
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #222;
+      background: rgba(5, 5, 9, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+    }
+
+    header h1 {
+      font-size: 1.3rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    header nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #ccc;
+      font-size: 0.9rem;
+    }
+
+    header nav a:hover {
+      color: #ff3040;
+    }
+
+    .hero {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      background: radial-gradient(circle at top, #2d0a12 0, #050509 50%);
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-text h2 {
+      font-size: 2.3rem;
+      margin-bottom: 15px;
+    }
+
+    .hero-text p {
+      color: #c6c6c6;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .hero-text .btn-main,
+    .hero-text .btn-ghost {
+      display: inline-block;
+      padding: 10px 22px;
+      margin-right: 10px;
+      border-radius: 999px;
+      border: 1px solid #ff3040;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .btn-main {
+      background: #ff3040;
+      color: #fff;
+    }
+
+    .btn-main:hover {
+      background: #ff4e61;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #ff3040;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 48, 64, 0.1);
+    }
+
+    .hero-image {
+      text-align: center;
+    }
+
+    .hero-image .mockup {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 16px;
+      border: 1px solid #333;
+      padding: 20px;
+      background: linear-gradient(145deg, #111119, #1a0b0f);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-image .mockup img {
+      width: 100%;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .hero-image p {
+      font-size: 0.9rem;
+      color: #b5b5b5;
+    }
+
+    section {
+      padding: 60px 20px;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .section-subtitle {
+      color: #b5b5b5;
+      margin-bottom: 30px;
+      max-width: 650px;
+      line-height: 1.5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: #111119;
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid #262637;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: #000;
+    }
+
+    .product-card h3 {
+      font-size: 1rem;
+      margin-bottom: 5px;
+    }
+
+    .product-card p {
+      font-size: 0.9rem;
+      color: #b5b5b5;
+      margin-bottom: 10px;
+    }
+
+    .product-card .price {
+      font-weight: 600;
+      color: #ff8c3a;
+      margin-bottom: 10px;
+    }
+
+    .product-card a {
+      align-self: flex-start;
+      font-size: 0.85rem;
+      text-decoration: none;
+      border-radius: 999px;
+      border: 1px solid #444;
+      padding: 6px 16px;
+      color: #f5f5f5;
+    }
+
+    .product-card a:hover {
+      border-color: #ff3040;
+      color: #ff3040;
+    }
+
+    .about {
+      background: #080810;
+      border-top: 1px solid #222;
+      border-bottom: 1px solid #222;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      align-items: start;
+    }
+
+    .about p {
+      color: #c6c6c6;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .badge {
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #333;
+      color: #ddd;
+    }
+
+    .badge.red {
+      border-color: #ff3040;
+      color: #ffb0b8;
+    }
+
+    .contact-form {
+      max-width: 500px;
+    }
+
+    .contact-form label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #050509;
+      color: #f5f5f5;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .contact-form button {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      background: #ff3040;
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .contact-form button:hover {
+      background: #ff4e61;
+    }
+
+    footer {
+      border-top: 1px solid #222;
+      padding: 20px;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #999;
+    }
+
+    footer a {
+      color: #ff3040;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CALAVERAS & ROSAS</h1>
+    <nav>
+      <a href="#coleccion">Colección</a>
+      <a href="#sobre">Sobre el artista</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h2>Camisetas oscuras para gente que siente fuerte.</h2>
+          <p>
+            Diseños originales de calaveras, rosas y motos. Pensados para escenario, calle
+            y noches largas. Sin filtros.
+          </p>
+          <a href="#coleccion" class="btn-main">Ver colección</a>
+          <a href="#contacto" class="btn-ghost">Encargar diseño personalizado</a>
+        </div>
+        <div class="hero-image">
+          <div class="mockup">
+            <!-- Sustituye esta IMG por tu mockup de camiseta -->
+            <img src="tu-diseno-calavera-rosa.png" alt="Camiseta calavera con rosas" />
+            <p>Ejemplo: Calavera con rosas en 3D para camiseta negra.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coleccion">
+      <div class="section-inner">
+        <h2 class="section-title">Colección</h2>
+        <p class="section-subtitle">
+          Cada diseño está creado para funcionar en camiseta negra o de color oscuro, con fondo transparente
+          y alto contraste. Aquí tienes algunos modelos.
+        </p>
+
+        <div class="grid">
+          <article class="product-card">
+            <img src="calavera-rosas-3d.png" alt="Calavera con rosas 3D" />
+            <h3>Calavera & Rosas 3D</h3>
+            <p>Calavera realista rodeada de rosas intensas. Estilo gótico-romántico.</p>
+            <div class="price">Desde 19,90 €</div>
+            <a href="#contacto">Quiero esta</a>
+          </article>
+
+          <article class="product-card">
+            <img src="calavera-moto-biker.png" alt="Calavera en moto" />
+            <h3>Rider del Infierno</h3>
+            <p>Calavera biker en moto clásica, líneas agresivas y actitud desafiante.</p>
+            <div class="price">Desde 21,90 €</div>
+            <a href="#contacto">Quiero esta</a>
+          </article>
+
+          <article class="product-card">
+            <img src="calavera-rosas-negras.png" alt="Calavera con rosas negras" />
+            <h3>Rosas Negras</h3>
+            <p>Calavera minimalista con rosas oscuras. Ideal para escenario.</p>
+            <div class="price">Desde 19,90 €</div>
+            <a href="#contacto">Quiero esta</a>
+          </article>
+
+          <article class="product-card">
+            <img src="calavera-custom.png" alt="Diseño personalizado" />
+            <h3>Diseño a Medida</h3>
+            <p>Cuéntame tu idea: frase, símbolo, moto, instrumento… y lo convierto en diseño.</p>
+            <div class="price">Precio según diseño</div>
+            <a href="#contacto">Pedir presupuesto</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div class="section-inner about-content">
+        <div>
+          <h2 class="section-title">Sobre el proyecto</h2>
+          <p>
+            Esta colección nace de mezclar calaveras, rosas, motos y un punto de poesía oscura.
+            Cada diseño está pensado para que la camiseta cuente algo, incluso antes de que tú digas una palabra.
+          </p>
+          <div class="badges">
+            <span class="badge red">Diseños originales</span>
+            <span class="badge">Fondo transparente</span>
+            <span class="badge">Listo para impresión bajo demanda</span>
+          </div>
+        </div>
+        <div>
+          <p>
+            Puedes usar estos diseños en plataformas como Printful, Redbubble o Merch. También puedo adaptar
+            la ilustración a la portada de tu disco, logo de banda o cartel de concierto.
+          </p>
+          <p style="margin-top: 10px;">
+            Si buscas algo más personal (una frase tuya, un símbolo, un recuerdo convertido en imagen),
+            pídelo y lo trabajamos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="section-inner">
+        <h2 class="section-title">Contacto</h2>
+        <p class="section-subtitle">
+          Escríbeme para encargar una camiseta, pedir un diseño exclusivo o preguntar por packs para banda.
+        </p>
+
+        <form class="contact-form">
+          <!-- Para que funcione, conecta este formulario a tu email o servicio (Etsy, Shopify, etc.) -->
+          <label for="nombre">Nombre</label>
+          <input id="nombre" type="text" placeholder="Tu nombre" />
+
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="tunombre@correo.com" />
+
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" rows="4" placeholder="Quiero la camiseta de calavera con rosas, talla M..."></textarea>
+
+          <button type="submit">Enviar</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Calaveras &amp; Rosas. Diseños originales.  
+    Hecho con pasión por la oscuridad.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
